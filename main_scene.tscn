@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dyi8s8hxvte6i"]
+
+[ext_resource type="PackedScene" uid="uid://0ucy3mxufjfh" path="res://player.tscn" id="1_0f027"]
+[ext_resource type="Script" uid="uid://bksbywl6axtnw" path="res://main_scene.gd" id="1_gyfs4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o3jxj"]
+sky_top_color = Color(0, 0.49803922, 0.7254902, 1)
+sky_horizon_color = Color(0.6392157, 0.2627451, 0.38431373, 1)
+ground_bottom_color = Color(0, 0.21568628, 0.0627451, 1)
+ground_horizon_color = Color(0.36862746, 0.27058825, 1, 1)
+
+[sub_resource type="Sky" id="Sky_0f027"]
+sky_material = SubResource("ProceduralSkyMaterial_o3jxj")
+
+[sub_resource type="Environment" id="Environment_2c62f"]
+background_mode = 2
+sky = SubResource("Sky_0f027")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gyfs4"]
+albedo_color = Color(0.5176471, 0.34509805, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2c62f"]
+albedo_color = Color(0.5176471, 0.34509805, 0, 1)
+
+[node name="MainScene" type="Node3D" unique_id=746475150]
+script = ExtResource("1_gyfs4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1263158017]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 2.1341832, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1128944637]
+environment = SubResource("Environment_2c62f")
+
+[node name="Objetos escena" type="Node" parent="." unique_id=586671517]
+
+[node name="Pisos" type="Node" parent="Objetos escena" unique_id=383029827]
+
+[node name="P1" type="CSGBox3D" parent="Objetos escena/Pisos" unique_id=1287524341]
+transform = Transform3D(10.226398, 0, 0, 0, 0.22223657, 0, 0, 0, 8.918222, 0, 0, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_gyfs4")
+
+[node name="P2" type="CSGBox3D" parent="Objetos escena/Pisos" unique_id=1026319985]
+transform = Transform3D(12.370164, 0, 0, 0, 0.080846734, 0.0021060372, 0, -9.55066, 1.78277e-05, 0.485495, 3.9799895, -0.0019161254)
+use_collision = true
+size = Vector3(0.82724, 0.9711914, 1)
+material = SubResource("StandardMaterial3D_2c62f")
+
+[node name="Paredes" type="Node" parent="Objetos escena" unique_id=974723333]
+
+[node name="PRD1" type="CSGBox3D" parent="Objetos escena/Paredes" unique_id=1197585598]
+transform = Transform3D(0.20896041, 0, 0, 0, 2.5841382, 0, 0, 0, 9.520735, 5.053634, 1.0983207, 0.029298425)
+use_collision = true
+
+[node name="PRD2" type="CSGBox3D" parent="Objetos escena/Paredes" unique_id=208810360]
+transform = Transform3D(10.614827, 0, 0, 0, 2.2828908, 0, 0, 0, 0.29419094, -0.11704254, 1.2077627, -4.5885487)
+use_collision = true
+
+[node name="PRD3" type="CSGBox3D" parent="Objetos escena/Paredes" unique_id=1639286884]
+transform = Transform3D(10.139579, 0, 0, 0, 2.2364268, 0, 0, 0, 0.50295866, 0, 1.2199664, 4.694384)
+use_collision = true
+
+[node name="PRD4" type="CSGBox3D" parent="Objetos escena/Paredes" unique_id=881447913]
+transform = Transform3D(0.20896041, 0, 0, 0, 2.5841382, 0, 0, 0, 9.520735, 5.053634, 5.021419, 0.029298425)
+use_collision = true
+size = Vector3(1, 0.8798828, 1)
+
+[node name="PRD5" type="CSGBox3D" parent="Objetos escena/Paredes" unique_id=1231641317]
+transform = Transform3D(10.614827, 0, 0, 0, 2.2828908, 0, 0, 0, 0.29419097, 0.2846417, 5.0242324, -4.5885487)
+use_collision = true
+size = Vector3(0.9243164, 1, 1)
+
+[node name="PRD6" type="CSGBox3D" parent="Objetos escena/Paredes" unique_id=358586753]
+transform = Transform3D(10.139579, 0, 0, 0, 2.2364268, 0, 0, 0, 0.50295866, 0.23764637, 5.024336, 4.694384)
+use_collision = true
+size = Vector3(0.953125, 1.0009766, 1)
+
+[node name="Rampas" type="Node" parent="Objetos escena" unique_id=1511861383]
+
+[node name="RAM1" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=485336031]
+transform = Transform3D(0.20695779, -1.9186145, 0, 0.3215545, 1.2348521, 0, 0, 0, 9.269291, -5.9893317, 0.5846063, -3.63104)
+use_collision = true
+size = Vector3(1, 1, 0.15551758)
+
+[node name="RAM2" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=283910372]
+transform = Transform3D(0.20695779, -1.9186145, 0, 0.3215545, 1.2348521, 0, 0, 0, 9.269291, -5.9893317, 0.5846063, -0.29056048)
+use_collision = true
+size = Vector3(1, 1, 0.15551758)
+
+[node name="RAM3" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=774795067]
+transform = Transform3D(0.20695779, -1.9186145, 0, 0.3215545, 1.2348521, 0, 0, 0, 9.269291, -5.9893317, 0.5846063, 3.642039)
+use_collision = true
+size = Vector3(1, 1, 0.15551758)
+
+[node name="RAM4" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=1718805943]
+transform = Transform3D(0.20695779, -1.9186145, 0, 0.3215545, 1.2348521, 0, 0, 0, 9.269291, -30.10999, 2.9367275, -3.63104)
+use_collision = true
+size = Vector3(1, 1.8815918, 0.15551758)
+
+[node name="RAM5" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=1060575993]
+transform = Transform3D(0.20695779, -1.9186145, 0, 0.3215545, 1.2348521, 0, 0, 0, 9.269291, -30.122755, 2.9449427, 0.37551165)
+use_collision = true
+size = Vector3(1, 1.8948975, 0.15551758)
+
+[node name="RAM6" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=351537849]
+transform = Transform3D(0.20695779, -1.9186145, 0, 0.3215545, 1.2348521, 0, 0, 0, 9.269291, -30.12451, 2.9460733, 4.4810257)
+use_collision = true
+size = Vector3(1, 1.8967285, 0.15551758)
+
+[node name="RAM7" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=1039372267]
+transform = Transform3D(-0.20693445, 1.9183985, 0.13912594, 0.3215545, 1.2348521, 0, -0.0031062989, 0.02879712, -9.268246, -31.099663, 4.6019397, -1.8961883)
+use_collision = true
+size = Vector3(1, 1, 0.15551758)
+
+[node name="RAM8" type="CSGBox3D" parent="Objetos escena/Rampas" unique_id=706289803]
+transform = Transform3D(-0.20694737, 1.9185183, -0.09285927, 0.3215545, 1.2348521, 0, 0.0020732908, -0.01922059, -9.268825, -31.099663, 4.6019397, 2.2923262)
+use_collision = true
+size = Vector3(1, 1, 0.15551758)
+
+[node name="Plataformas" type="Node" parent="Objetos escena" unique_id=294078038]
+
+[node name="PLAT1" type="CSGBox3D" parent="Objetos escena/Plataformas" unique_id=740816692]
+transform = Transform3D(21.106596, 0, 0, 0, 0.052890513, -0.3255407, 0, 9.650779, 0.0017841023, -26.008867, 1.9909971, 0.36152244)
+use_collision = true
+size = Vector3(0.2631836, 1, 1)
+
+[node name="PLAT2" type="CSGBox3D" parent="Objetos escena/Plataformas" unique_id=1003555559]
+transform = Transform3D(21.106596, 0, 0, 0, 0.052890513, -0.3255407, 0, 9.650779, 0.0017841023, -35.516254, 4.073112, 0.36152244)
+use_collision = true
+size = Vector3(0.35083008, 1, 1)
+
+[node name="Player" parent="." unique_id=157991202 instance=ExtResource("1_0f027")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
